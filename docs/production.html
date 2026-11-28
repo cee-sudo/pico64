@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>N64 production outline</title><link rel="stylesheet" href="site.css"></head>
+<body><button id="menu">Contents</button><div class="layout">
+<nav>
+<div class="brand"><b>pico64</b>production</div>
+<div class="switch"><a href="index.html">Manual</a><a class="on" href="production.html">Production</a></div>
+<h4>Overview</h4><a href="#verdict">Verdict</a><a href="#rules">Principles</a>
+<h4>Phases</h4>
+<a href="#p0">0 Pre-production <small></small></a><a href="#p1">1 Vertical slice <small></small></a>
+<a href="#p2">2 Asset kit <small></small></a><a href="#p3">3 Spaces</a>
+<a href="#p4">4 Characters <small></small></a><a href="#p5">5 Narrative <small></small></a>
+<a href="#p6">6 Content <small></small></a><a href="#p7">7 Polish, release <small></small></a>
+<h4>Reference</h4><a href="#pipeline">Pipeline</a><a href="#walk">Asset walkthrough</a><a href="#budgets">Budgets</a><a href="#optimise">Optimisation</a><a href="#tools">Tool work</a><a href="#schedule">Schedule</a>
+<button id="reset">Untick all</button>
+</nav>
+<main>
+
+<section id="verdict">
+<h1>N64 production outline</h1>
+<p class="meta">pico64 + Pyrite64 · 19 Nov 2026 · ticks are saved in this browser</p>
+<p class="lead">From idea to release, for any N64 game made with pico64 + Pyrite64. Scale each phase to your scope; keep the order and the gates.</p>
+<div class="cards">
+<div><h3 style="color:var(--ok)">Strong</h3><ul><li>N64 limits checked live</li><li>Export proven on N64 (ares)</li><li>Limb animation + bending joints</li><li>Combine, bake, mesh check, variants</li></ul></div>
+<div><h3 style="color:var(--warn)">Missing</h3><ul><li>See <a href="#tools">Tool work</a></li><li>A real-hardware test of graphics cost</li></ul></div>
+<div><h3 style="color:var(--acc)">Risks</h3><ul><li>Pyrite64 is 0.10: formats may change</li><li>Tool upkeep: covered by the repo docs</li></ul></div>
+</div>
+</section>
+
+<section id="rules">
+<h2>Principles</h2>
+<ol class="steps">
+<li><b>Prove before scaling:</b> make each asset type once, run it on N64, then make more.</li>
+<li><b>Budgets are design rules</b>, set up front, checked every export.</li>
+<li><b>Greybox first</b>, art after it's fun.</li>
+<li><b>Reuse:</b> kits, variants, shared textures.</li>
+<li><b>One source:</b> pico64 projects in version control; exports are regenerated.</li>
+<li><b>Freeze tools per milestone</b>; re-test one asset after any upgrade.</li>
+</ol>
+</section>
+
+<section id="p0">
+<h2>0 Pre-production</h2>
+<p class="box ok"><b>Done when</b> pitch, scope and budgets are written.</p>
+<ul class="check">
+<li><b>Pitch:</b> genre, core action, hook, three reference games.</li>
+<li><b>Scope:</b> list every space, character, object and scene. Then halve it.</li>
+<li><b>Art direction:</b> palettes, formats (mostly CI4), mood board.</li>
+<li><b>Budgets:</b> see <a href="#budgets">Budgets</a>.</li>
+<li><b>Story skeleton</b> (if any): start, end, 3–5 beats. No dialogue.</li>
+<li><b>Freeze tools:</b> note Pyrite64, libdragon, pico64 versions.</li>
+</ul>
+</section>
+
+<section id="p1">
+<h2>1 Vertical slice</h2>
+<p class="box ok"><b>Done when</b> a stranger enjoys 5 minutes of it at target frame rate.</p>
+<ul class="check">
+<li><b>Core action:</b> the main thing the player does, with final controls.</li>
+<li><b>Main character or object:</b> modelled, animated, playing in Pyrite64.</li>
+<li><b>Camera:</b> start from a Pyrite64 example script; tune until it feels good.</li>
+<li><b>Greybox space:</b> collision, a goal, a way to fail.</li>
+<li><b>Finished corner:</b> final textures, baked light, props.</li>
+<li><b>Measure:</b> frame rate, tris, textures. These become the real budgets.</li>
+</ul>
+</section>
+
+<section id="p2">
+<h2>2 Asset kit</h2>
+<p class="box ok"><b>Done when</b> a new space can be built and dressed in an afternoon.</p>
+<ul class="check">
+<li><b>Grid:</b> one unit (e.g. 1 m); every piece fits it.</li>
+<li><b>Pieces:</b> the reusable parts spaces are built from (floors, walls, platforms, ramps, doorways, landmarks …).</li>
+<li><b>Textures:</b> 1–2 CI4 atlases per area; combine materials.</li>
+<li><b>Variants:</b> palette swaps (time of day, damage, teams).</li>
+<li><b>Collision:</b> simple shapes per piece, never the visual mesh.</li>
+<li><b>Names:</b> <code>area_piece_variant</code>.</li>
+</ul>
+</section>
+
+<section id="p3">
+<h2>3 Spaces</h2>
+<p class="box ok">Levels, areas, arenas, tracks, menus. <b>Done per space when</b> it works in greybox, is dressed and in budget.</p>
+<ol class="steps">
+<li><b>Paper:</b> layout, goal, what happens where, camera trouble spots.</li>
+<li><b>Greybox:</b> play, fix, repeat. Most design happens here.</li>
+<li><b>Art pass:</b> kit pieces, props, baked light, fog.</li>
+<li><b>Optimise:</b> check worst spots, split for culling, merge props.</li>
+</ol>
+<p>Build one benchmark space per area first.</p>
+</section>
+
+<section id="p4">
+<h2>4 Characters and animation</h2>
+<p class="box ok">Anything that moves. <b>Done when</b> each plays in-game.</p>
+<ul class="check">
+<li><b>Model:</b> live mirror, tris in budget.</li>
+<li><b>Rig:</b> pivots on joints, parents, Follow limb for bends.</li>
+<li><b>Animation list:</b> what each needs; same order for similar characters (scripts use the number).</li>
+<li><b>Animate:</b> drag-to-turn, Mirror, onion skin, Copy all for loops.</li>
+<li><b>Texture:</b> one CI4/CI8 atlas + variants.</li>
+<li><b>Check:</b> every animation in Pyrite64 at 320×240.</li>
+</ul>
+</section>
+
+<section id="p5">
+<h2>5 Narrative and cutscenes</h2>
+<p class="box ok">Skip if there are none. <b>Done when</b> all text and cutscenes are in. Start once spaces are playable.</p>
+<ul class="check">
+<li><b>Scenes:</b> expand the skeleton; tie each scene to a space.</li>
+<li><b>Dialogue:</b> short lines, all text in one file.</li>
+<li><b>Cutscenes:</b> named animations, triggered by node graphs or scripts.</li>
+<li><b>Environment:</b> tell story through props and layout.</li>
+<li><b>Lock</b> text; re-check scenes after edits.</li>
+</ul>
+</section>
+
+<section id="p6">
+<h2>6 Content, audio, UI</h2>
+<p class="box ok"><b>Done when</b> every space is through its art pass.</p>
+<ul class="check">
+<li><b>One area at a time</b>, fully finished.</li>
+<li><b>Characters, objects</b> to budget; variants for families.</li>
+<li><b>Audio:</b> wav/mp3 into Pyrite64; mono and resample to save space.</li>
+<li><b>UI:</b> HUD, menus, title as 2D sprites; small font sets.</li>
+<li><b>Weekly full build</b> in ares.</li>
+</ul>
+</section>
+
+<section id="p7">
+<h2>7 Polish and release</h2>
+<p class="box ok"><b>Done when</b> frame rate holds, outsiders finish it, it runs on hardware.</p>
+<ul class="check">
+<li><b>Content lock.</b> New ideas go to the next game.</li>
+<li><b>Performance sweep</b> at each space's worst spot.</li>
+<li><b>Playtests:</b> 5+ new players; watch silently.</li>
+<li><b>Hardware:</b> real N64 + flash cart, PAL and NTSC.</li>
+<li><b>Package:</b> ROM metadata, box art, manual, store page.</li>
+<li><b>Archive:</b> tag the repo.</li>
+</ul>
+</section>
+
+<section id="pipeline">
+<h2>Pipeline</h2>
+<p>3D in pico64 → <span class="ui">Export…</span> (for Pyrite64) → Pyrite64 <code>assets</code>. The rest is in Pyrite64.</p>
+<p class="box"><b>Texture rule:</b> Pyrite64 uploads a material's texture every time it draws it (no texture cache). So: <b>one atlas per model or area</b> (one upload instead of several), <b>kit pieces and chunks share an area's atlas</b>, <b>few materials per model</b> (pico64's Combine), and <b>small formats</b> (CI4 32×32 = 512 bytes + palette).</p>
+<table><tr><th>Asset</th><th>pico64</th><th>Pyrite64</th><th>Name</th></tr>
+<tr><td>Characters</td><td>Model, rig, animations, atlas, variants</td><td>Model (Animated) + script</td><td><code>char_x</code></td></tr>
+<tr><td>Kit pieces</td><td>Grid pieces, area atlas</td><td>Scenes, prefabs</td><td><code>area_piece_v</code></td></tr>
+<tr><td>Collision</td><td>Low-poly meshes</td><td>Collision components</td><td><code>area_piece_col</code></td></tr>
+<tr><td>Props</td><td>Small models, combined</td><td>Prefabs</td><td><code>prop_x</code></td></tr>
+<tr><td>Cutscenes</td><td>Named animations</td><td>Node graphs / scripts</td><td><code>cs_x</code></td></tr>
+<tr><td>2D textures</td><td>Paint / import</td><td>2D layers, fonts</td><td>—</td></tr>
+<tr><td>Audio, scripts</td><td>—</td><td>All</td><td>—</td></tr></table>
+</section>
+
+<section id="walk">
+<h2>Asset walkthrough</h2>
+<p>From an empty file to a model in the game, step by step. Every asset goes through <b>A</b> (shape), <b>B</b> (texture) and <b>D</b> (into the game). Level pieces add <b>C</b>; characters add <b>E</b>. Menu and button names are explained in the <a href="index.html">Manual</a>.</p>
+
+<h3>Before you start</h3>
+<ul>
+<li><b>Scale:</b> 1 grid unit = 1 m in the game. Set the grid step once in <span class="ui">Settings → General</span> and keep it for the whole game (a 1.3 m character is 1.3 units tall).</li>
+<li><b>Facing:</b> build characters and props facing the same way every time, feet or base on the ground line at 0.</li>
+<li><b>Budget:</b> pick a triangle target first (see <a href="#budgets">Budgets</a>) and set it in <span class="ui">Settings → N64 → Triangle budget</span>; the <span class="ui">i</span> panel turns red over it.</li>
+<li><b>One file per asset:</b> save the project <code>.txt</code> in your game's folder (it's what you version and edit). The file name becomes the export name.</li>
+</ul>
+
+<h3>A · Shape (Model mode)</h3>
+<ol class="steps">
+<li>Right-click a 2D view → <span class="ui">add cube</span> (or another shape). Build from boxes: move vertices, <kbd>E</kbd> to extrude a face, <kbd>+</kbd> to clone, <kbd>X</kbd> to delete.</li>
+<li>Use separate meshes for separate parts (named in <span class="ui">Mesh properties</span>, <kbd>G</kbd>). Characters <i>must</i>: one mesh per limb.</li>
+<li>Symmetric things: face menu → <span class="ui">Live mirror → X</span> and build one half.</li>
+<li>Keep it low: big flat faces, no detail the camera won't see, no faces nobody sees (bottoms on the floor, insides).</li>
+<li>Click <span class="ui">Check</span> in the <span class="ui">i</span> panel and clear what it lists: N-gons (red faces) → <span class="ui">N-gons</span>; cracks → <span class="ui">Weld mesh</span>; stray vertices.</li>
+</ol>
+
+<h3>B · Texture (Texture mode, <kbd>Tab</kbd>)</h3>
+<ol class="steps">
+<li><b>Format and size first:</b> click <span class="ui">Tex</span> in the <span class="ui">i</span> panel. Start with <b>CI4, 32×32 or 64×64</b>. Go up (CI8 etc.) only if it bands. Sizes that don't fit the N64's 4 KB are greyed out.</li>
+<li><b>Lay out UVs:</b> pick <span class="ui">Dev textures</span> to see a grid. Click a face: its outline shows on the texture; drag it (or its corners) onto the part of the texture it should use. Right-click a face for <span class="ui">Rotate uvs</span>, <span class="ui">Flip uvs</span>, <span class="ui">Snap uvs to texels</span> (crisp edges). Faces may share texture space (both sides of a crate, all windows).</li>
+<li><b>Paint</b> with the tools and the palette window (<kbd>P</kbd>), or <b>import</b> a PNG drawn elsewhere (<span class="ui">Import texture</span> or drop the file). Transparent pixels become holes (Cutout).</li>
+<li><b>One texture per model</b> (an atlas): everything on one image draws fastest. If you made several materials, material menu → <span class="ui">Combine matching materials</span>.</li>
+<li>Optional: <b>colour variants</b> (palette swaps, e.g. enemy colours) from the material menu; <b>vertex colours</b> (<kbd>C</kbd>) or <span class="ui">Bake lighting</span> for shading painted into the model.</li>
+<li><b>See-through:</b> set the material's <span class="ui">Alpha</span> to Cutout (holes) or Blend (glass). Keep Blend parts in their own model (see D).</li>
+</ol>
+
+<h3>C · Level pieces (only for levels and big scenery)</h3>
+<ol class="steps">
+<li><b>Build the level base in place:</b> one file, at the real positions, not moved or turned later. Pyrite64 can only skip parts of a model that sits at 0,0,0 unturned.</li>
+<li><b>Split it into pieces about 8 m across</b> (each its own mesh): ground tiles, wall sections. The game skips pieces out of view; one big mesh is always drawn whole.</li>
+<li><b>Where two pieces touch face to face, delete both touching faces.</b> Hidden faces at a seam leak single pixels through it (sparkles).</li>
+<li><b>Collision:</b> select the walkable / solid meshes → face menu → <span class="ui">Make collision copy</span>. It's simplified for you (cyan wireframe). Keep its triangles big; red edges mean too small for your character. It exports as <code>name_col.glb</code>.</li>
+<li>Props that you place and turn in the scene (crates, cars, signs) are separate small models, not part of the base.</li>
+</ol>
+
+<h3>D · Into the game</h3>
+<ol class="steps">
+<li><span class="ui">File → Export…</span> → <span class="ui">+ Add</span> → Pyrite64, pick a file in your Pyrite64 project's <code>assets</code> folder, <span class="ui">Export</span> (first time only; after that <kbd>Ctrl</kbd>+<kbd>S</kbd> re-exports while <span class="ui">Export when saving</span> is on). To replace a placeholder, export over its file name: scenes keep pointing at it.</li>
+<li>In Pyrite64: add an object, give it <span class="ui">Model (Static)</span> (or <span class="ui">Model (Animated)</span>, see E) and pick the model.</li>
+<li><b>Level base:</b> object at 0,0,0, no rotation. In the model's asset settings turn on its BVH option (saved as <code>"gltfBVH": true</code> in <code>name.glb.conf</code>; Pyrite64 warns <i>BVH not enabled!</i> without it), and on the Model component turn on <span class="ui">culling</span>. Add <span class="ui">Collision-Mesh</span> → <code>name_col</code>.</li>
+<li><b>Placed props and characters:</b> add a <span class="ui">Culling</span> component as the <b>first</b> component (Sphere, radius = the object's size, offset up to its middle). Solid props also get a Collision-Mesh.</li>
+<li><b>Blend materials:</b> put that model on the <span class="ui">3D Transp.</span> layer. <b>Vertex colours:</b> model editor → <span class="ui">Override → Unlit</span>.</li>
+<li>Build and run. Changed only a model's asset settings? Delete its <code>.t3dm</code> in <code>filesystem</code> so it's rebuilt.</li>
+</ol>
+
+<h3>E · Rig and animate (characters, anything that moves)</h3>
+<ol class="steps">
+<li><b>Limbs:</b> one mesh per moving part, named (<code>body</code>, <code>head</code>, <code>arm_l</code>, <code>arm_r</code>, …). Name pairs <code>_l</code> / <code>_r</code> so Mirror works.</li>
+<li><b>Animate mode</b> (<kbd>Tab</kbd>): for each limb set the <span class="ui">Pivot</span> on its joint (shoulder, hip) and its <span class="ui">Parent</span> (hand → arm → body). The root (usually <code>body</code>) has no parent.</li>
+<li><b>Bending joints</b> (optional, for a stretchy elbow or neck): Model mode, select the vertices past the joint → right-click → <span class="ui">Follow limb</span>.</li>
+<li><b>Make the animations in the game's order.</b> The game asks for animation <i>numbers</i> = position in the list, from 0. Agree the order once per character (e.g. 0 Idle, 1 Run, 2 Jump…) and never reorder. Timeline menu → new; set Length and Loop.</li>
+<li><b>Pose on keys:</b> move the playhead, drag a limb in 3D or type Turn / Move / Size (each sets a key; <kbd>K</kbd> keys the selected limb as it is). Few keys, strong poses; 30 keys per second is the most that counts. Use <span class="ui">Copy all / Paste all</span> to start one pose from another, <span class="ui">Mirror</span> for the other side, <span class="ui">Onion</span> to see neighbours. <kbd>Space</kbd> plays.</li>
+<li>Loops: make the last key match the first. Check at full speed before export.</li>
+<li>Pyrite64 loops every animation; the Loop setting doesn't reach it. A one-shot (a jump, a flip) is set to play once in the game's script.</li>
+<li>Full turns (a flip) are fine: pico64 keeps their keys so the N64 turns the whole way.</li>
+<li>Export as in D, but use <span class="ui">Model (Animated)</span>. Nothing plays on its own: the character's script calls <code>setMainAnim(number)</code> (example in the Manual, <a href="index.html#ingame">In Pyrite64</a>).</li>
+</ol>
+
+<h3>Checklist before every export</h3>
+<ul>
+<li><span class="ui">Check</span> is clean, and the triangle count is under the budget.</li>
+<li>One material (or as few as possible), CI4 unless it needs more.</li>
+<li>Right file name (replaces the placeholder), right scale, facing the agreed way, standing on 0.</li>
+<li>Level pieces: about 8 m each, no faces between touching pieces, collision copy made.</li>
+<li>Characters: limbs named and parented, animations in the agreed order.</li>
+</ul>
+</section>
+
+<section id="budgets">
+<h2>Budgets</h2>
+<p>Approximate starting points; replace with slice measurements. Texture limits are enforced by pico64.</p>
+<table><tr><th>Item</th><th>Start at</th><th>Limit / why</th></tr>
+<tr><td>Texture switches / frame</td><td>20–40</td><td>Biggest cost</td></tr>
+<tr><td>Main character (near the camera)</td><td>400–900 tris</td><td>Frame rate</td></tr>
+<tr><td>Other characters</td><td>150–500 tris</td><td>Several on screen</td></tr>
+<tr><td>Prop</td><td>20–200 tris</td><td>Merge small ones</td></tr>
+<tr><td>Tris in view</td><td>~3,000 (4,000 max)</td><td>30 fps, 320×240; measured on MiSTer</td></tr>
+<tr><td>Bones</td><td>≤ ~20</td><td>One matrix switch each</td></tr>
+<tr><td>Animation keys</td><td>≤ 30 fps</td><td>Resampled to 60</td></tr>
+<tr><td>Model size</td><td>±100 units</td><td>16-bit positions</td></tr>
+<tr><td>RAM</td><td>4 MB</td><td>8 MB with Expansion Pak</td></tr></table>
+</section>
+
+<section id="optimise">
+<h2>Optimisation</h2>
+<p>Essentials for any N64 game, by the limit they save. Measure each space's worst spot; ares doesn't time graphics, so confirm on hardware or MiSTer.</p>
+<table><tr><th>Limit</th><th>Do</th></tr>
+<tr><td>Triangles drawn</td><td>
+<b>Back faces:</b> leave culling on; double-sided only for thin things (leaves, fences).<br>
+<b>Off-screen:</b> frustum culling on objects; split big meshes so whole chunks can be skipped.<br>
+<b>Behind walls:</b> rooms or zones, switched on and off; doors and bends block the view.<br>
+<b>Distance:</b> fog, short draw distance, LOD models, flat cards for far detail.<br>
+<b>Spend wisely:</b> triangles on silhouettes and faces; flat areas get few; no hidden faces.</td></tr>
+<tr><td>Texture memory (4 KB)</td><td>
+<b>One atlas per model or area:</b> each material draw uploads its texture again (Pyrite64 has no texture cache), so a model with one atlas costs one upload.<br>
+<b>Share textures:</b> kit pieces and level chunks of an area use the same atlas; keep materials per model low (pico64's Combine).<br>
+<b>Small formats:</b> CI4 by default (32×32 = 512 bytes + palette); tile or mirror instead of big textures.<br>
+<b>Vertex colour</b> for variety and shading instead of more textures.<br>
+<b>Measure:</b> the Stress test's TMEM % on hardware / MiSTer; a texture cache in Pyrite64 only if loads show up there.</td></tr>
+<tr><td>Fill rate</td><td>
+<b>Cutout over blend;</b> few and small see-through surfaces.<br>
+<b>No full-screen effects</b> or big overlapping particles; 2-cycle modes draw at half speed.<br>
+<b>Sky and far backdrop</b> without the Z-buffer where possible.</td></tr>
+<tr><td>Lighting</td><td>Bake light into vertex colours; one or two real-time lights at most.</td></tr>
+<tr><td>Animation</td><td>Few bones; fewer animated characters in view; animate far ones less often or not at all.</td></tr>
+<tr><td>CPU and physics</td><td>
+Few moving bodies; let them sleep.<br>
+Simple colliders (box, sphere, capsule) before meshes; big collision triangles.<br>
+Update far or off-screen objects less often.</td></tr>
+<tr><td>Memory (4 / 8 MB)</td><td>Load per space or area; share textures and models; mono, resampled audio.</td></tr>
+<tr><td>Frame rate</td><td>Cap at 30 fps and hold it; a steady 30 beats an unsteady 60.</td></tr></table>
+</section>
+
+<section id="tools">
+<h2>Tool work</h2>
+<p>Build each just before its phase.</p>
+<table><tr><th>Phase</th><th>pico64 feature</th></tr>
+<tr><td>1</td><td>Animation script template (by name, blending)</td></tr>
+<tr><td>2</td><td>Kit library</td></tr>
+<tr><td>2</td><td>Whole-mesh grid snapping</td></tr>
+<tr><td>3</td><td>N64 preview mode</td></tr>
+<tr><td>3</td><td>Texture memory per material in the i panel</td></tr>
+<tr><td>4</td><td>Timeline zoom, multi-key edit</td></tr>
+<tr><td>4</td><td>Auto UV unwrap</td></tr>
+<tr><td>6</td><td>Batch export</td></tr>
+<tr><td>7</td><td>LOD copies</td></tr></table>
+</section>
+
+<section id="schedule">
+<h2>Schedule</h2>
+<p>An example to scale: bars grow or shrink with scope; the gates stay.</p>
+<div id="chart"></div>
+<p>Month 3 slice review = go / no-go. Month 15 content lock = polish only.</p>
+</section>
+</main></div>
+<script src="site.js"></script>
+</body></html>

@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pico64 manual</title><link rel="stylesheet" href="site.css"></head>
+<body><button id="menu">Contents</button><div class="layout">
+<nav>
+<div class="brand"><b>pico64</b>manual</div>
+<div class="switch"><a class="on" href="index.html">Manual</a><a href="production.html">Production</a></div>
+<input id="search" type="search" placeholder="Search  ( / )" aria-label="Search">
+<h4>Start</h4><a href="#start">Quick start</a><a href="#ui">Interface</a>
+<h4>Model</h4><a href="#model">Meshes</a><a href="#mirror">Live mirror</a><a href="#check">Mesh check</a><a href="#col">Collision</a>
+<h4>Look</h4><a href="#mat">Materials</a><a href="#toon">Toon shading</a><a href="#fmt">Formats</a><a href="#paint">Paint and import</a><a href="#vcol">Vertex colours</a><a href="#var">Variants</a><a href="#combine">Combine</a>
+<h4>Motion</h4><a href="#rig">Rigging</a><a href="#anim">Animating</a><a href="#bend">Bending joints</a>
+<h4>Export</h4><a href="#export">Export</a><a href="#ingame">In Pyrite64</a><a href="#perf">Performance</a>
+<h4>Reference</h4><a href="#keys">Shortcuts</a><a href="#settings">Settings</a><a href="#files">Files</a>
+</nav>
+<main>
+<p id="none" hidden>No match.</p>
+
+<section id="start">
+<h1>pico64 manual</h1>
+<p class="lead">A low-poly modeller for N64 games, built on picoCAD 2. It checks your work against N64 limits and exports glTF for any engine, libdragon + tiny3d, or Pyrite64.</p>
+<p><b>Install:</b> you need your own copy of <a href="https://johanpeitz.itch.io/picocad2">picoCAD 2</a> (2.1.0). Put <code>pico64_installer_&lt;version&gt;.exe</code> from <a href="https://github.com/cee-sudo/pico64/releases/latest">pico64's releases</a> into your <code>picoCAD2</code> folder and run it: it writes <code>pico64_&lt;version&gt;.exe</code> there. Start pico64 from that folder.</p>
+<ol class="steps">
+<li>Right-click a 2D view to add a shape.</li>
+<li>Edit faces and vertices. <kbd>E</kbd> extrudes. Watch the triangle count in the <span class="ui">i</span> panel.</li>
+<li><kbd>Tab</kbd> cycles modes: Texture to paint or import, Animate if it moves.</li>
+<li><span class="ui">File → Export…</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>): <span class="ui">+ Add</span> your engine, pick the <code>.glb</code> file, Export.</li>
+</ol>
+</section>
+
+<section id="ui">
+<h2>Interface</h2>
+<table><tr><th>Mode</th><th>For</th></tr>
+<tr><td>Model</td><td>Meshes, in top / side / front / 3D views</td></tr>
+<tr><td>Texture</td><td>Textures, UVs, materials, vertex colours</td></tr>
+<tr><td>Animate</td><td>Limbs and keyframes</td></tr></table>
+<ul>
+<li><b>3D camera:</b> left-drag empty space to orbit, right/middle-drag to pan, wheel to zoom.</li>
+<li><b>Gizmo:</b> click an axis for an orthographic view.</li>
+<li><b>i panel:</b> triangles, vertices, texture; flashes red over a limit. Its lines are clickable. <span class="ui">Tris</span> counts what the N64 draws: double-sided faces and toon outlines count twice.</li>
+<li><b>Menus:</b> cog = Settings. Right-click a face, selected vertices or a mesh-list item.</li>
+</ul>
+</section>
+
+<section id="model">
+<h2>Meshes</h2>
+<p><b>Import mesh…</b> (File menu, or drop the file on the window): an OBJ or glTF (<code>.glb</code> / <code>.gltf</code>) model from Blender or anywhere else comes in as new meshes: shape, uvs and vertex colours, on the material you're editing (or the pico64 material with the same name). Textures don't come along: bring the image in with <span class="ui">Import texture</span>. Corners at the same spot are joined, so it edits like a mesh made here; skins and animations aren't imported.</p>
+<p>The N64 draws triangles. Faces with more corners show red; click <span class="ui">N-gons</span> to fix.</p>
+<p><b>Cracks:</b> <span class="ui">Weld mesh</span> (face menu) joins overlapping vertices. For a selection: <span class="ui">Weld close</span> or <span class="ui">Merge</span> (vertex menu).</p>
+<div class="box">Grid step: <span class="ui">Settings → General</span>. Use one unit for the whole game. The cube is 1 unit across; Pyrite64 reads 1 unit as 1 m.</div>
+<div class="box"><b>Where it lands in the game:</b> the model's origin is pico64's origin (0, 0, 0), not the middle of the model. Build characters and props standing on the ground at y = 0, centred on the axes, so they stand where the game puts them.<br>
+<b>Which way is forward:</b> the game's forward (+Z in glTF, what tiny3d and Pyrite64 use) points <i>away</i> from the F view: the F view shows a character's back. To see its face, click the gizmo's opposite axis (<span class="ui">Ba</span>).</div>
+</section>
+
+<section id="mirror">
+<h2>Live mirror</h2>
+<p>Face menu → <span class="ui">Live mirror → X / Y / Z</span>. Edit one half; the other follows.</p>
+<ul>
+<li>Mirrors across the mesh origin: put it on the centre line.</li>
+<li>The mirrored half (dim edges) can't be selected. Export makes it real and closes the seam.</li>
+<li><span class="ui">Apply mirror</span> makes it real now.</li>
+</ul>
+</section>
+
+<section id="check">
+<h2>Mesh check</h2>
+<p>Click <span class="ui">Check</span> in the i panel.</p>
+<table><tr><th>Item</th><th>Click to</th></tr>
+<tr><td>Holes</td><td>Select them (planes have them on purpose)</td></tr>
+<tr><td>Flat triangles</td><td>Select them</td></tr>
+<tr><td>Stray vertices</td><td>Remove them</td></tr>
+<tr><td>Unwelded vertices</td><td>Weld them</td></tr>
+<tr><td>Double-sided faces</td><td>Select them (drawn twice)</td></tr></table>
+</section>
+
+<section id="col">
+<h2>Collision</h2>
+<p>Face menu or mesh window → <span class="ui">Make collision copy</span>: a simplified copy (flat neighbours merged into big faces), or <span class="ui">Collision mesh: on</span>. After editing one, <span class="ui">Simplify collision</span>. Collision is a cyan wireframe and exports to <code>name_col.glb</code>, not the visual model.</p>
+<ul>
+<li>In Pyrite64: add <span class="ui">Collision-Mesh</span> to the object and pick <code>name_col</code>.</li>
+<li>Keep triangles big next to anything that moves: a body is tested against 20 at most, the rest it falls through. Set your smallest body in <span class="ui">Settings → N64 → Collision body m</span>.</li>
+<li>Faces too dense for that body, or under 1 cm (dropped on export), have red edges; the meter's <span class="ui">Col</span> line turns red, click it to select them. Limit 65,535 triangles.</li>
+<li>Cheap: 65k triangles cost the same frame time as 2. Memory ≈ 23 bytes per triangle.</li>
+</ul>
+</section>
+
+<section id="mat">
+<h2>Materials</h2>
+<p>A material = a texture + draw settings. One per face. Fewer materials draw faster. Open the menu from the label above the texture (<span class="ui">1: Material 1 +</span>).</p>
+<table><tr><th>Entry</th><th>Does</th></tr>
+<tr><td>List</td><td>Edit that material (clicking a face also switches)</td></tr>
+<tr><td>Rename</td><td>Pyrite64 keeps overrides by name</td></tr>
+<tr><td>Wrap U / V</td><td>Repeat, Mirror or Clamp</td></tr>
+<tr><td>Shading</td><td>Lighting, Vertex colors (one or the other), or <a href="#toon">Toon</a> baked / real-time with 2 or 3 steps</td></tr>
+<tr><td>Alpha</td><td>Opaque, Cutout (holes), Blend 25–100 %</td></tr>
+<tr><td>Filter</td><td>Point (sharp pixels) or N64 3-point (smooth)</td></tr>
+<tr><td>Color variants</td><td><a href="#var">Variants</a></td></tr>
+<tr><td>Snap its uvs to texels</td><td>Crisp texture edges</td></tr>
+<tr><td>Assign selected faces to</td><td>Set the selection's material</td></tr>
+<tr><td>Select its faces</td><td>Show where it's used</td></tr>
+<tr><td>Combine matching</td><td><a href="#combine">Combine</a></td></tr>
+<tr><td>New / Delete</td><td>New = 32×32 CI8; deleted faces go to material 1</td></tr></table>
+<p>Background colour: the <span class="ui">bg</span> swatch in the palette window.</p>
+</section>
+
+<section id="toon">
+<h2>Toon shading</h2>
+<p>Material menu → <span class="ui">Shading</span> → a <b>Toon</b> choice. Light comes in 2 or 3 hard steps instead of a smooth fade. Switch back any time: nothing is overwritten.</p>
+<table><tr><th>Choice</th><th>On the N64</th><th>Cost</th><th>Art</th></tr>
+<tr><td>Toon baked</td><td>Steps baked into the vertex colours at export, from a fixed sun (the one <span class="ui">Bake lighting</span> uses). The light can't move.</td><td>None</td><td>Texture and vertex colours as usual</td></tr>
+<tr><td>Toon real-time</td><td>tiny3d's cel shading: the steps follow the scene's lights, so characters stay toon as they turn.</td><td>About normal lighting</td><td>No texture: colour comes from vertex colours (the texture slot holds the steps)</td></tr></table>
+<ul>
+<li>Baked: each face gets one step. Real-time: smooth normals (corners sharper than 60° stay hard), so the step edges run across faces; that is what makes it look toon, and it shows best on rounded shapes. The 3D view shows both as the N64 does.</li>
+<li>Paint the colours with vertex colours (<kbd>C</kbd> in Texture mode). Unpainted faces are white.</li>
+<li>Real-time exports a tiny grey step texture (<code>name_toon.png</code>) instead of the material's texture; the painted texture stays in the project.</li>
+<li>Pyrite64: Toon baked needs <span class="ui">Unlit</span> like other vertex-colour materials. Toon real-time: nothing to set. The export writes the material's <span class="ui">Cel-shade Color</span> setting, with <code>name_toon.png</code> as its Texture 0, into the model's <code>.glb.conf</code>; your other material settings there are kept, and switching the material back from toon takes it out again. Your own tiny3d code: set that material's vertex FX to <code>T3D_VERTEX_FX_CELSHADE_COLOR</code>.</li>
+<li>Real-time on the N64 comes out darker than the 3D view: tiny3d multiplies the steps by the lit colour too, so shadowed sides get dark twice. Light the scene a bit brighter (ambient) to make up for it.</li>
+<li><b>Outline</b> (Material menu, toon materials only): a black outline, <span class="ui">Thin</span> (1 N64 pixel, the default), <span class="ui">Medium</span> (2), <span class="ui">Thick</span> (3) or <span class="ui">Off</span>. The export adds an inside-out black copy of those faces (material <code>name_outline</code>) that tiny3d's Outline effect pushes out by that many pixels; for Pyrite64 the export sets that up in the <code>.glb.conf</code>. Your own tiny3d code: draw the <code>_outline</code> material with <code>T3D_VERTEX_FX_OUTLINE</code>.</li>
+<li>An outline doubles the triangles of the faces it's on (the copy costs vertex work, hardly any fill). Fine on characters and props; think twice on whole levels. A screen-wide outline isn't an option on the N64: reading back every pixel each frame is far too slow.</li>
+<li>Good mix: real-time on characters, baked on levels and props.</li>
+</ul>
+</section>
+
+<section id="fmt">
+<h2>Formats</h2>
+<p>Click <span class="ui">Tex</span> in the i panel. Sizes that don't fit 4 KB of texture memory are greyed out.</p>
+<table><tr><th>Format</th><th>Colours</th><th>Biggest size</th><th>Use for</th></tr>
+<tr><td>CI4</td><td>16</td><td>64×64</td><td>Default: walls, floors, props, clothes. Sharpest; recolour with variants</td></tr>
+<tr><td>CI8</td><td>256</td><td>32×32</td><td>Faces, logos, skies, smooth gradients: where CI4 bands</td></tr>
+<tr><td>RGBA16</td><td>any</td><td>32×32</td><td>Small textures needing many colours and alpha at once</td></tr>
+<tr><td>I4 / I8</td><td>greys</td><td>64×64</td><td>Detail tinted by vertex colours: rock, metal, terrain</td></tr>
+<tr><td>IA4 / IA8</td><td>greys + alpha</td><td>64×64</td><td>Smoke, clouds, glass, soft decals</td></tr></table>
+<p>Why: everything a texture needs at once has to fit in the N64's 4 KB of texture memory, and CI formats keep their palette there too. More colours per pixel means fewer pixels fit.</p>
+<p>Start in CI4; switch a texture up only when it bands or looks muddy. Switching remaps to the format's default palette; switching straight back restores it exactly.</p>
+<h3>Size and resizing</h3>
+<ul>
+<li>Textures are square: 16×16, 32×32 or 64×64. Pick the size from the same <span class="ui">Tex</span> menu.</li>
+<li>Changing the size resamples what's painted (nearest pixel): 64→32 keeps every other pixel, 32→64 doubles them. Undo brings the old one back.</li>
+<li>pico64 never resizes on its own. Sizes too big for the format are greyed out, and a format the current size doesn't fit (e.g. CI8 at 64×64) can't be picked: shrink the texture first.</li>
+<li>Importing an image scales it to the texture's size (see <a href="#paint">Paint and import</a>).</li>
+</ul>
+</section>
+
+<section id="paint">
+<h2>Paint and import</h2>
+<ul>
+<li><b>Paint:</b> pen, line, rect, circle, fill, plus the palette window.</li>
+<li><b>Dev textures:</b> ready-made grids for modelling before painting.</li>
+<li><b>Import:</b> <span class="ui">Import texture</span> or drop a PNG. It's scaled to the texture's current size (averaged when shrinking, so a 64×64 image into a 32×32 texture stays smooth; nearest pixel when growing). Set the size first. Choose keep / new palette, dithered or not. Transparent pixels become Cutout holes.</li>
+</ul>
+</section>
+
+<section id="vcol">
+<h2>Vertex colours</h2>
+<ul>
+<li><b>Paint:</b> <kbd>C</kbd> in Texture mode, then click or drag in 3D. <kbd>Shift</kbd> = one face only.</li>
+<li><b>Bake lighting:</b> face menu → <span class="ui">Bake lighting</span> (replace or darken).</li>
+</ul>
+<div class="box warn">Needs <span class="ui">Unlit</span> in Pyrite64: see <a href="#ingame">In Pyrite64</a>.</div>
+</section>
+
+<section id="var">
+<h2>Variants</h2>
+<p>Palette swaps of one texture, e.g. red / blue / green enemies.</p>
+<ol class="steps">
+<li>Material menu → <span class="ui">Color variants → New variant</span>.</li>
+<li>Recolour in the palette window. Pixels are shared; colours aren't.</li>
+<li>Switch, rename or delete from the same menu.</li>
+</ol>
+<p>Format changes, palette presets and new-palette imports are blocked while variants exist.</p>
+</section>
+
+<section id="combine">
+<h2>Combine</h2>
+<p>Material menu → <span class="ui">Combine matching materials</span>: packs same-format, same-setting materials into one texture. Fewer texture switches = faster. It refuses (with the reason) if it won't fit, a texture tiles, or variants exist.</p>
+</section>
+
+<section id="rig">
+<h2>Rigging</h2>
+<ol class="steps">
+<li>One mesh per limb, named (names become bone names).</li>
+<li>Animate mode: set the limb's <span class="ui">Pivot</span> on its joint (moves the origin, not the shape). <span class="ui">Center</span> puts it in the middle of the limb. Parts must touch in Model mode.</li>
+<li>Set its <span class="ui">Parent</span>: forearm → upper arm → body.</li>
+<li>Name sides in pairs (<code>arm_l</code> / <code>arm_r</code>) for Mirror.</li>
+</ol>
+</section>
+
+<section id="anim">
+<h2>Animating</h2>
+<ul>
+<li><b>Animations:</b> the timeline's top-left menu (new, rename, duplicate, delete). Each has a Length and Loop.</li>
+<li><b>Keys:</b> one row per limb. Click to move the playhead, drag a key to retime it, right-click for easing or delete. Snaps to 1/30 s.</li>
+<li><b>Pose:</b> drag a limb in 3D to turn it around the <span class="ui">Drag turns</span> axis, or drag / type the Turn, Move and Size values. Both set a key.</li>
+<li><b>Copy / Paste</b> (one limb), <b>Copy all / Paste all</b> (whole body), <b>Mirror</b> (from the other side), <b>Onion</b> (previous key blue, next green).</li>
+</ul>
+</section>
+
+<section id="bend">
+<h2>Bending joints</h2>
+<p>Select vertices past a joint (Model mode) → right-click → <span class="ui">Follow limb</span> → pick a limb. One limb per vertex. <span class="ui">Their own mesh</span> undoes it.</p>
+</section>
+
+<section id="export">
+<h2>Export</h2>
+<p>Each project keeps a list of <b>exports</b>, saved with it (like export presets in Godot or Blender). An export is one <code>.glb</code> file for one engine, plus a few options. Most projects need one; add more to export the same model for several engines.</p>
+<table><tr><th>Entry</th><th>Does</th></tr>
+<tr><td>Export… (<kbd>Ctrl</kbd>+<kbd>E</kbd>)</td><td>The Export window: the list, <span class="ui">+ Add</span> / <span class="ui">Remove</span>, the chosen one's settings, Export / Export all</td></tr>
+<tr><td>Export again</td><td>Every export that has a file</td></tr>
+<tr><td>Other exports</td><td>picoCAD's own: GIF, texture, OBJ, sprite sheet</td></tr></table>
+<p>After an export, pico64 lists what would go wrong on the N64: a texture too big for its format, more triangles than your budget, collision that's too dense or over Pyrite64's 65,535 triangles. The file is written anyway. When saving exports too, a toast says how many problems there are; <span class="ui">Export again</span> lists them.</p>
+<table><tr><th>For</th><th>Writes</th></tr>
+<tr><td>glTF (.glb)</td><td>Any engine or tool (Blender, Godot, viewers). <span class="ui">Textures</span>: separate files or inside the <code>.glb</code>; <span class="ui">N64 materials</span> adds each material's N64 settings (Fast64's format, ignored by other tools)</td></tr>
+<tr><td>libdragon + tiny3d</td><td>Textures named <code>name.ci8.png</code>: libdragon's <code>mksprite</code> takes the format from the name, tiny3d's converter finds them</td></tr>
+<tr><td>Pyrite64</td><td>A <code>.conf</code> beside each texture (format; Pyrite64's IDs are kept)</td></tr></table>
+<h3>Fast64 materials</h3>
+<p>Each material is written with Fast64's material data (<code>f3d_mat</code>, the same as Blender + Fast64 writes), which tiny3d and Pyrite64 read. Always on for libdragon + tiny3d and Pyrite64; <span class="ui">N64 materials</span> for glTF.</p>
+<table><tr><th>Written</th><th>From</th></tr>
+<tr><td>Colour combiner: texture × shade, 1-cycle</td><td>Always</td></tr>
+<tr><td>Alpha: opaque / cutout / blend (with opacity) and their render modes</td><td>Material → Alpha</td></tr>
+<tr><td>Wrap per axis: repeat / mirror / clamp, mask and size</td><td>Material → Wrap U / V</td></tr>
+<tr><td>Filter: point / 3-point</td><td>Material → Filter</td></tr>
+<tr><td>Back-face culling, fog follows the scene</td><td>Always</td></tr></table>
+<p>Not covered: 2-cycle mode, custom combiners, a second texture, lighting and vertex colours together (vertex-colour materials need <span class="ui">Unlit</span> in Pyrite64). pico64 can't read Fast64 materials in: it only exports.</p>
+<p>Every engine: the model with materials, skeleton and animations, one texture per material and colour variant, and <code>name_col.glb</code> for collision (<span class="ui">Collision</span>). Hidden meshes are skipped. Mirrors, rotation and scale are baked. <span class="ui">Export when saving</span> (per project) makes <kbd>Ctrl</kbd>+<kbd>S</kbd> run the exports too.</p>
+</section>
+
+<section id="ingame">
+<h2>In Pyrite64</h2>
+<ol class="steps">
+<li>Add an object with <span class="ui">Model (Static)</span> or <span class="ui">Model (Animated)</span>.</li>
+<li>Vertex-colour materials: model editor → <span class="ui">Override</span> → <span class="ui">Unlit</span>.</li>
+<li>Animated: add a <span class="ui">Code</span> component; nothing plays on its own.</li>
+<li>Collision: <span class="ui">Collision-Mesh</span> component → <code>name_col</code>.</li>
+<li>See-through (Blend) materials: put the model on the <span class="ui">3D Transp.</span> layer, or it draws solid. Keep glass in its own model.</li>
+<li>Fog: in the scene's layer settings turn <span class="ui">Fog</span> on for the 3D layers, colour = clear colour, start / end in metres, and set the camera's far plane just past the end. pico64 models (1.16+) fog with the scene; re-export older ones.</li>
+</ol>
+<p>Animation number = its position in pico64's list, from 0. Keep the order the same for every character.</p>
+<pre><code>#include "script/userScript.h"
+#include "scene/components/animModel.h"
+
+namespace P64::Script::F97FAD8ABF548FBD {  // unique per script
+  P64_DATA( Comp::AnimModel *anim; );
+  void init(Object&amp; obj, Data *data) { data-&gt;anim = nullptr; }
+  void update(Object&amp; obj, Data *data, float dt) {
+    if(!data-&gt;anim) {
+      data-&gt;anim = obj.getComponent&lt;Comp::AnimModel&gt;();
+      if(data-&gt;anim) data-&gt;anim-&gt;setMainAnim(1);  // 1 = Walk
+    }
+  }
+}</code></pre>
+</section>
+
+<section id="perf">
+<h2>Performance</h2>
+<p>Budgets: <a href="production.html#budgets">Production → Budgets</a>. Biggest wins: fewer materials, CI4, baked lighting, variants, fewer double-sided faces.</p>
+</section>
+
+<section id="keys">
+<h2>Shortcuts</h2>
+<table><tr><th>Key</th><th>Where</th><th>Action</th></tr>
+<tr><td><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>any</td><td>Next / previous mode</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>any</td><td>Save</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>any</td><td>Export…</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd> / <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd></td><td>any</td><td>Open project… / the last project again</td></tr>
+<tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Y</kbd></td><td>any</td><td>Undo / redo (also <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd>)</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>any</td><td>Close window</td></tr>
+<tr><td><kbd>Z</kbd></td><td>3D</td><td>Fly</td></tr>
+<tr><td><kbd>WASD</kbd> / arrows</td><td>3D</td><td>Turn / pan</td></tr>
+<tr><td><kbd>G</kbd></td><td>2D</td><td>Grid</td></tr>
+<tr><td><kbd>E</kbd> / <kbd>X</kbd> / <kbd>+</kbd></td><td>face</td><td>Extrude / delete / clone</td></tr>
+<tr><td><kbd>F</kbd> / <kbd>G</kbd></td><td>face</td><td>Face / mesh properties</td></tr>
+<tr><td><kbd>P</kbd> / <kbd>C</kbd></td><td>Texture</td><td>Palette / vertex colour</td></tr>
+<tr><td><kbd>Space</kbd> / <kbd>K</kbd></td><td>Animate</td><td>Play / key</td></tr>
+<tr><td><kbd>Delete</kbd></td><td>Animate</td><td>Remove key</td></tr>
+<tr><td><kbd>,</kbd> / <kbd>.</kbd></td><td>Animate</td><td>Frame back / forward</td></tr></table>
+</section>
+
+<section id="settings">
+<h2>Settings</h2>
+<table><tr><th>Tab</th><th>Setting</th></tr>
+<tr><td>General</td><td>Grid step, snap, autosave, Windows file type (.pco icon and double-click)</td></tr>
+<tr><td>Interface</td><td>Theme, UI size, tooltips (hover help, on by default), layout</td></tr>
+<tr><td>Views</td><td>3D resolution, 2D grid, fly mode</td></tr>
+<tr><td>N64</td><td>CI4/CI8 default palette, shading, triangle budget and collision body size, each with a check you can switch off (exporting is in <span class="ui">Export…</span>, the filter is per material)</td></tr></table>
+<p><span class="ui">File → Manual</span> opens this manual. The first start shows three tips; later starts name the last project (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> opens it).</p>
+<p><span class="ui">File → Report a problem…</span> opens a new issue on pico64's GitHub page in your browser, with the version filled in.</p>
+<p>Rest the pointer on a setting, a menu item, an Export window row or a line of the 3D view's info to see what it does.</p>
+</section>
+
+<section id="files">
+<h2>Files</h2>
+<table><tr><th>File</th><th>Is</th></tr>
+<tr><td><code>name.pco</code></td><td>The project (pico64's own format; open it with <span class="ui">Open…</span> or a double-click). Keep and version-control it; the rest is re-exportable. Older projects are <code>name.txt</code> (picoCAD's name): they still open, and saving one writes a <code>.pco</code> next to it</td></tr>
+<tr><td><code>name.glb</code></td><td>Model, materials, skeleton, animations</td></tr>
+<tr><td><code>name.png</code>, <code>name_2.png</code></td><td>One per material (libdragon + tiny3d: <code>name.ci8.png</code>)</td></tr>
+<tr><td><code>name_variant.png</code></td><td>Colour variant</td></tr>
+<tr><td><code>name_col.glb</code></td><td>Collision meshes</td></tr>
+<tr><td><code>*.png.conf</code></td><td>Pyrite64 only: texture settings (format, ID)</td></tr></table>
+<p><b>Where projects go:</b> <span class="ui">Save as…</span> and <span class="ui">Open project…</span> use the Windows dialogs and start in <code>Documents/pico64 Projects</code> (made the first time the Save dialog opens), or in the open project's own folder. Save anywhere you like; <span class="ui">Save</span> writes back to the same file. GIF, texture, OBJ and sprite sheet exports land next to the project.</p>
+<p>pico64's own files stay in <code>%APPDATA%/picocad2/</code>: settings, themes and <code>backups/</code>. Projects saved there by older versions still open (<span class="ui">Open recent</span>, or browse to that folder) and keep saving there.</p>
+<p><b>Backups and crashes:</b> with unsaved changes, pico64 writes a backup into <code>backups/</code> in the save folder every few minutes (<span class="ui">Settings → General → autosave</span>). If pico64 crashes it saves one right away. The next start after a crash or a killed pico64 asks whether to open the newest backup; it opens as your project, unsaved, so <span class="ui">Save</span> writes your own file.</p>
+<p>Opening a file that isn't a project shows an error instead of crashing.</p>
+<p>Windows shows <code>.pco</code> files with pico64's icon and opens them in pico64 on a double-click: each start of pico64 sets that up for your user (no admin), pointing at the version you started last. <span class="ui">Settings → General → Windows file type</span> off removes it.</p>
+</section>
+</main></div>
+<script src="site.js"></script>
+</body></html>
