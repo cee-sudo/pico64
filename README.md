@@ -3,7 +3,4 @@
 An N64 asset creation suite built on [picoCAD 2](https://johanpeitz.itch.io/picocad2).
 
 ## Disclosure
-None of this would be possible without picoCAD's author, [Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough. If you haven't already, please check out the entire pico catalog.
-
-Secondly, pico64 would not exist without building off of honest, rigorous, human effort. Just because pico64 was
-made by AI, it doesn't mean that picoCAD was.
+pico64 would not exist without building off of honest, rigorous, human effort. Just because pico64 was made by AI, it doesn't mean that picoCAD was. With that in mind, here's a big thanks to picoCAD's author, [Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough.
