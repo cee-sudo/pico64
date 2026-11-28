@@ -10,7 +10,7 @@
 <h4>Model</h4><a href="#model">Meshes</a><a href="#mirror">Live mirror</a><a href="#check">Mesh check</a><a href="#col">Collision</a>
 <h4>Look</h4><a href="#mat">Materials</a><a href="#toon">Toon shading</a><a href="#fmt">Formats</a><a href="#paint">Paint and import</a><a href="#vcol">Vertex colours</a><a href="#var">Variants</a><a href="#combine">Combine</a>
 <h4>Motion</h4><a href="#rig">Rigging</a><a href="#anim">Animating</a><a href="#bend">Bending joints</a>
-<h4>Export</h4><a href="#export">Export</a><a href="#ingame">In Pyrite64</a><a href="#perf">Performance</a>
+<h4>Export</h4><a href="#export">Export</a><a href="#ingame">In Pyrite64</a><a href="#godot">In Godot</a><a href="#perf">Performance</a>
 <h4>Reference</h4><a href="#keys">Shortcuts</a><a href="#settings">Settings</a><a href="#files">Files</a>
 </nav>
 <main>
@@ -211,7 +211,8 @@
 <table><tr><th>For</th><th>Writes</th></tr>
 <tr><td>glTF (.glb)</td><td>Any engine or tool (Blender, Godot, viewers). <span class="ui">Textures</span>: separate files or inside the <code>.glb</code>; <span class="ui">N64 materials</span> adds each material's N64 settings (Fast64's format, ignored by other tools)</td></tr>
 <tr><td>libdragon + tiny3d</td><td>Textures named <code>name.ci8.png</code>: libdragon's <code>mksprite</code> takes the format from the name, tiny3d's converter finds them</td></tr>
-<tr><td>Pyrite64</td><td>A <code>.conf</code> beside each texture (format; Pyrite64's IDs are kept)</td></tr></table>
+<tr><td>Pyrite64</td><td>A <code>.conf</code> beside each texture (format; Pyrite64's IDs are kept)</td></tr>
+<tr><td>Godot</td><td>Collision inside the <code>.glb</code>, and Godot materials for vertex colours and toon: see <a href="#godot">In Godot</a></td></tr></table>
 <h3>Fast64 materials</h3>
 <p>Each material is written with Fast64's material data (<code>f3d_mat</code>, the same as Blender + Fast64 writes), which tiny3d and Pyrite64 read. Always on for libdragon + tiny3d and Pyrite64; <span class="ui">N64 materials</span> for glTF.</p>
 <table><tr><th>Written</th><th>From</th></tr>
@@ -222,6 +223,23 @@
 <tr><td>Back-face culling, fog follows the scene</td><td>Always</td></tr></table>
 <p>Not covered: 2-cycle mode, custom combiners, a second texture, lighting and vertex colours together (vertex-colour materials need <span class="ui">Unlit</span> in Pyrite64). pico64 can't read Fast64 materials in: it only exports.</p>
 <p>Every engine: the model with materials, skeleton and animations, one texture per material and colour variant, and <code>name_col.glb</code> for collision (<span class="ui">Collision</span>). Hidden meshes are skipped. Mirrors, rotation and scale are baked. <span class="ui">Export when saving</span> (per project) makes <kbd>Ctrl</kbd>+<kbd>S</kbd> run the exports too.</p>
+</section>
+
+<section id="godot">
+<h2>In Godot</h2>
+<p>Add a <span class="ui">Godot</span> export and point its file inside your Godot project (any folder below the one with <code>project.godot</code>). Godot 4 imports it as a scene; drag the <code>.glb</code> into yours.</p>
+<table><tr><th>pico64</th><th>In Godot</th></tr>
+<tr><td>Textures, Filter</td><td>As set: Point stays pixel sharp</td></tr>
+<tr><td>Unlit, Alpha</td><td>As set</td></tr>
+<tr><td>Vertex colours, Toon baked</td><td>A material file next to the model (<code>model_Material.tres</code>) that uses the vertex colours; the export also writes the model's import settings (<code>model.glb.import</code>) to use it</td></tr>
+<tr><td>Toon real-time, Outline</td><td>pico64's toon shader (<code>pico64_toon.gdshader</code>: 2 or 3 steps, follows Godot's lights) and an outline that keeps its width in pixels (<code>pico64_outline.gdshader</code>, 1 px = one N64 pixel at 240 lines)</td></tr>
+<tr><td>Collision meshes</td><td>A <span class="ui">StaticBody3D</span> with its collision shape, inside the same scene (animated models: in <code>model_col.glb</code>)</td></tr>
+<tr><td>Rig and animations</td><td>A <span class="ui">Skeleton3D</span> and an <span class="ui">AnimationPlayer</span> with the animations by name</td></tr></table>
+<ul>
+<li>Outside a Godot project the model still exports, but vertex colours and toon need their materials: pico64 says so.</li>
+<li>Import settings you changed yourself in Godot (meshes, animations) are kept; pico64 only fills in the materials.</li>
+<li><b>An N64 look:</b> in Project Settings set <span class="ui">Display → Window → Size</span> to 320 × 240 with <span class="ui">Stretch → Mode: viewport</span> (the low resolution, scaled up sharp), <span class="ui">Rendering → Textures → Default Texture Filter: Nearest</span>, and use the <span class="ui">Compatibility</span> renderer for an older-hardware feel.</li>
+</ul>
 </section>
 
 <section id="ingame">
