@@ -1,10 +1,8 @@
 # pico64
 
-An N64 modelling mod for [picoCAD 2](https://johanpeitz.itch.io/picocad2): low-poly models, textures in N64
-formats, rigs and animations, exported for Pyrite64 (libdragon + tiny3d) or as glTF / OBJ.
+An N64 asset creation suite built on picoCAD 2.
 
-pico64 is distributed with permission as changes only: you need your own copy of picoCAD 2 (version 2.1.0),
-and the installer builds pico64 from it. Nothing of picoCAD is in this download.
+Requires a copy of [picoCAD 2](https://johanpeitz.itch.io/picocad2), the installer builds from it.
 
 ## Install
 1. Unzip picoCAD 2 (a `picoCAD2` folder with `picoCAD2.exe` and some DLLs).
