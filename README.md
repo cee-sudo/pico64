@@ -1,7 +1,6 @@
 # pico64
 
-An N64 asset creation suite built on picoCAD 2.
-
+An N64 asset creation suite built on picoCAD 2.<br>
 Requires a copy of [picoCAD 2](https://johanpeitz.itch.io/picocad2), the installer builds from it.
 
 ## Install
