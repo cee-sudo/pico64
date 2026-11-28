@@ -1,15 +1,5 @@
 # pico64
 
-## Disclosure
-First and foremost, none of this would be possible without picoCAD's author,
-[Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough. If you haven't already, please check
-out the entire pico catalog: [picoSYNTH](https://johanpeitz.itch.io/picosynth) and
-[Picopicotron](https://johanpeitz.itch.io/picopicotron), plus [his games](https://johanpeitz.itch.io).
-
-Secondly, pico64 would not exist without building off of honest, rigorous, human effort. Just because pico64 was
-made by AI, it doesn't mean that picoCAD was.
-
-## About
 An N64 modelling mod for [picoCAD 2](https://johanpeitz.itch.io/picocad2): low-poly models, textures in N64
 formats, rigs and animations, exported for Pyrite64 (libdragon + tiny3d) or as glTF / OBJ.
 
@@ -25,3 +15,12 @@ and the installer builds pico64 from it. Nothing of picoCAD is in this download.
 ## Reporting problems
 This is a test build. Please open an [issue](../../issues) for anything that breaks or feels off, with what you did,
 what happened, and a screenshot if you can. Ideas are welcome too.
+
+## Disclosure
+First and foremost, none of this would be possible without picoCAD's author,
+[Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough. If you haven't already, please check
+out the entire pico catalog: [picoSYNTH](https://johanpeitz.itch.io/picosynth) and
+[Picopicotron](https://johanpeitz.itch.io/picopicotron), plus [his games](https://johanpeitz.itch.io).
+
+Secondly, pico64 would not exist without building off of honest, rigorous, human effort. Just because pico64 was
+made by AI, it doesn't mean that picoCAD was.
