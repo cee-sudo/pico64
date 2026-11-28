@@ -1,6 +1,17 @@
 # pico64
 
-An N64 modelling mod for [picoCAD 2](https://johanpeitz.itch.io/picocad-2): low-poly models, textures in N64
+## Disclosure
+First and foremost, none of this would be possible without picoCAD's author,
+[Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough. If you haven't already, please check
+out the entire pico catalog: [picoCAD](https://johanpeitz.itch.io/picocad),
+[picoCAD 2](https://johanpeitz.itch.io/picocad2), [picoSYNTH](https://johanpeitz.itch.io/picosynth) and
+[Picopicotron](https://johanpeitz.itch.io/picopicotron), plus [his games](https://johanpeitz.itch.io).
+
+Secondly, pico64 would not exist without building off of honest, rigorous, human effort. Just because pico64 was
+made by AI, it doesn't mean that picoCAD was.
+
+## About
+An N64 modelling mod for [picoCAD 2](https://johanpeitz.itch.io/picocad2): low-poly models, textures in N64
 formats, rigs and animations, exported for Pyrite64 (libdragon + tiny3d) or as glTF / OBJ.
 
 pico64 is distributed with permission as changes only: you need your own copy of picoCAD 2 (version 2.1.0),
