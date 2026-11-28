@@ -168,6 +168,14 @@
 <li>Switch, rename or delete from the same menu.</li>
 </ol>
 <p>Format changes, palette presets and new-palette imports are blocked while variants exist.</p>
+<p>Each variant exports as its own texture (<code>name_red.png</code>). To pick one per object in Pyrite64, or change it while the game runs:</p>
+<ol class="steps">
+<li>Color variants → <span class="ui">Switch in game: on</span> (opaque and cutout materials), then export. The material's Texture 0 becomes placeholder slot 0 (the next switching material in the model gets 1, and so on).</li>
+<li>In Pyrite64, on <b>every</b> object using that model: <span class="ui">Model → Material → Texture 0</span>, turn on the placeholder with the same slot and pick the starting texture. An object without it crashes the N64 when it's drawn.</li>
+<li>In your code: <pre><code>auto ph = obj.getComponent&lt;Comp::Model&gt;()-&gt;getMatInstance().getPlaceholder(0);
+ph-&gt;tile.setTexture("pico64/name_red.sprite"_asset);
+ph-&gt;update();</code></pre></li>
+</ol>
 </section>
 
 <section id="combine">
