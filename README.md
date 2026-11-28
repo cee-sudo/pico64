@@ -2,10 +2,6 @@
 
 An N64 asset creation suite built on [picoCAD 2](https://johanpeitz.itch.io/picocad2).
 
-## Reporting problems
-This is a test build. Please open an [issue](../../issues) for anything that breaks or feels off, with what you did,
-what happened, and a screenshot if you can. Ideas are welcome too.
-
 ## Disclosure
 First and foremost, none of this would be possible without picoCAD's author,
 [Johan Peitz](https://johanpeitz.itch.io). I cannot recommend his work enough. If you haven't already, please check
