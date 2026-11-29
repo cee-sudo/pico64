@@ -210,6 +210,7 @@ ph-&gt;update();</code></pre></li>
 
 <section id="export">
 <h2>Export</h2>
+<p><b>Games</b> (set up once): <span class="ui">Settings → N64 → Games: Edit…</span>, <span class="ui">+ Add game</span>: its name, engine and folder. Then in any model, <span class="ui">Export… → + Add</span> lists your games: pick one and the model exports into it by itself, no file to choose: <code>assets/pico64/</code> for Pyrite64, <code>models/</code> for Godot, <code>assets/</code> for libdragon + tiny3d, the folder itself for glTF. A model can be in several games. Move a game's folder or change its engine in the Games window and every model follows.</p>
 <p>Each project keeps a list of <b>exports</b>, saved with it (like export presets in Godot or Blender). An export is one <code>.glb</code> file for one engine, plus a few options. Most projects need one; add more to export the same model for several engines.</p>
 <table><tr><th>Entry</th><th>Does</th></tr>
 <tr><td>Export… (<kbd>Ctrl</kbd>+<kbd>E</kbd>)</td><td>The Export window: the list, <span class="ui">+ Add</span> / <span class="ui">Remove</span>, the chosen one's settings, Export / Export all</td></tr>
